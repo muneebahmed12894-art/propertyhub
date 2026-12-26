@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>PropertyHub Pakistan</title>
+    <meta charset="UTF-8">
+    <meta name="description" content="Buy, Sell and Rent Properties in Pakistan">
+    <link rel="canonical" href="https://www.propertyhub.pk/">
+</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropertyHub Pakistan</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7f5;
+}
+
+header {
+    background: #087d48;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.hero {
+    background: linear-gradient(#0008,#0008),
+    url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400");
+    background-size: cover;
+    background-position: center;
+    padding: 100px 20px;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.search-box {
+    background: white;
+    padding: 20px;
+    max-width: 900px;
+    margin: 30px auto 0;
+    border-radius: 10px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+input, select {
+    padding: 13px;
+    flex: 1;
+    min-width: 140px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+button {
+    background: #087d48;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+h2 {
+    text-align: center;
+    margin: 40px 0 25px;
+}
+
+.properties {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 25px;
+    padding: 20px 7%;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px #0001;
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.details {
+    padding: 18px;
+}
+
+.price {
+    color: #087d48;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+footer {
+    background: #073e2b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PropertyHub</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#properties">Properties</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Find Your Dream Property</h1>
+    <p>Buy, Sell and Rent Properties Across Pakistan</p>
+
+    <div class="search-box">
+        <select id="type">
+            <option value="All">All Properties</option>
+            <option value="House">House</option>
+            <option value="Apartment">Apartment</option>
+            <option value="Plot">Plot</option>
+        </select>
+
+        <select id="city">
+            <option value="All">All Cities</option>
+            <option>Islamabad</option>
+            <option>Rawalpindi</option>
+            <option>Lahore</option>
+            <option>Karachi</option>
+        </select>
+
+        <button onclick="searchProperty()">Search</button>
+    </div>
+</section>
+
+<h2 id="properties">Featured Properties</h2>
+
+<div class="properties" id="propertyList">
+
+<div class="card" data-type="House" data-city="Islamabad">
+    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600">
+    <div class="details">
+        <h3>Modern Luxury House</h3>
+        <p>Islamabad, Pakistan</p>
+        <div class="price">PKR 2.5 Crore</div>
+        <p>5 Bedrooms | 4 Bathrooms</p>
+    </div>
+</div>
+
+<div class="card" data-type="Apartment" data-city="Rawalpindi">
+    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600">
+    <div class="details">
+        <h3>Beautiful Apartment</h3>
+        <p>Rawalpindi, Pakistan</p>
+        <div class="price">PKR 85 Lakh</div>
+        <p>3 Bedrooms | 2 Bathrooms</p>
+    </div>
+</div>
+
+<div class="card" data-type="Plot" data-city="Lahore">
+    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600">
+    <div class="details">
+        <h3>Residential Plot</h3>
+        <p>Lahore, Pakistan</p>
+        <div class="price">PKR 60 Lakh</div>
+        <p>5 Marla | Residential</p>
+    </div>
+</div>
+
+</div>
+
+<footer id="contact">
+    <h3>PropertyHub Pakistan</h3>
+    <p>Email: info@propertyhub.pk</p>
+    <p>© 2026 PropertyHub. All Rights Reserved.</p>
+</footer>
+
+<script>
+function searchProperty() {
+
+    let type = document.getElementById("type").value;
+    let city = document.getElementById("city").value;
+
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(function(card) {
+
+        let propertyType = card.dataset.type;
+        let propertyCity = card.dataset.city;
+
+        if ((type === "All" || type === propertyType) &&
+            (city === "All" || city === propertyCity)) {
+
+            card.style.display = "block";
+
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+}
+</script>
+
+</body>
+</html>
